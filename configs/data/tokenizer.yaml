@@ -1,0 +1,77 @@
+# ============================================================
+# Cấu hình bộ mã hóa văn bản SentencePiece
+# ============================================================
+
+tokenizer:
+  name: how2sign_bpe
+  version: "1.0.0"
+
+  # Phương pháp mã hóa từ con
+  model_type: bpe
+
+  # Kích thước từ vựng dự kiến
+  vocab_size: 4096
+
+  # Giữ toàn bộ ký tự xuất hiện trong dữ liệu huấn luyện
+  character_coverage: 1.0
+
+  # Chỉ học từ vựng từ tập huấn luyện
+  training_split: train
+
+  # Tên cột chứa văn bản mục tiêu
+  text_field: translation
+
+  # Thư mục tương đối so với TOKENIZER_DIR
+  output_dir: how2sign/v1
+
+  # Tên tệp mô hình
+  model_prefix: how2sign_bpe_4096
+
+
+# ============================================================
+# Các token đặc biệt
+# ============================================================
+
+special_tokens:
+  pad_id: 0
+  unk_id: 1
+  bos_id: 2
+  eos_id: 3
+
+  pad_piece: "<pad>"
+  unk_piece: "<unk>"
+  bos_piece: "<bos>"
+  eos_piece: "<eos>"
+
+
+# ============================================================
+# Tham số huấn luyện SentencePiece
+# ============================================================
+
+training:
+  input_sentence_size: 0
+  shuffle_input_sentence: false
+
+  # Văn bản đã được chuẩn hóa ở bước EDA
+  normalization_rule_name: identity
+
+  split_by_whitespace: true
+  split_by_number: true
+
+  # Sử dụng toàn bộ câu hợp lệ trong tập huấn luyện
+  max_sentence_length: 4096
+
+  # Cố định kích thước từ vựng
+  hard_vocab_limit: true
+
+  # Số luồng xử lý CPU
+  num_threads: 4
+
+
+# ============================================================
+# Tham số mã hóa văn bản
+# ============================================================
+
+encoding:
+  add_bos: true
+  add_eos: true
