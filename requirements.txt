@@ -1,0 +1,2 @@
+# Install project with core dependencies
+-e .

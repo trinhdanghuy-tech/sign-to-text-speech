@@ -1,0 +1,104 @@
+# ==========================================
+# Build System
+# ==========================================
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+# ==========================================
+# Project Information
+# ==========================================
+[project]
+name = "sign-to-text-speech"
+version = "0.1.0"
+description = "End-to-End Sign-to-Text-and-Speech Translation using Discrete Speech Units and Two-Pass Multi-Task Transformer"
+readme = "README.md"
+requires-python = ">=3.10"
+
+# ==========================================
+# Core Dependencies
+# ==========================================
+dependencies = [
+    "python-dotenv>=1.0,<2.0",
+    "PyYAML>=6.0,<7.0",
+]
+
+# ==========================================
+# Development Dependencies
+# ==========================================
+[project.optional-dependencies]
+
+# Development
+dev = [
+    "pytest>=8.0,<9.0",
+    "pytest-cov>=5.0,<7.0",
+    "ruff>=0.9,<1.0",
+]
+
+# Data Processing
+data = [
+    "numpy>=1.26,<3.0",
+    "pandas>=2.2,<3.0",
+    "scipy>=1.11,<2.0",
+    "scikit-learn>=1.4,<2.0",
+    "tqdm>=4.66,<5.0",
+]
+
+# Machine Learning
+ml = [
+    "torch>=2.6,<3.0",
+    "sentencepiece>=0.2,<1.0",
+]
+
+# Data Visualization
+viz = [
+    "matplotlib>=3.8,<4.0",
+    "seaborn>=0.13,<1.0",
+]
+
+# Model Evaluation
+evaluation = [
+    "sacrebleu>=2.4,<3.0",
+    "rouge-score>=0.1.2,<1.0",
+]
+
+# ==========================================
+# Package Discovery
+# ==========================================
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["sign_to_speech*"]
+
+# ==========================================
+# Pytest Configuration
+# ==========================================
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+
+# ==========================================
+# Ruff Configuration
+# ==========================================
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = [
+    ".venv",
+    "notebooks",
+    "checkpoints",
+    "outputs",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B", "UP"]
+ignore = ["E501"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"

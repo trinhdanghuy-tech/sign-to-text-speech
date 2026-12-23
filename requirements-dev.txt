@@ -1,0 +1,2 @@
+# Install project with development dependencies
+-e .[dev]
