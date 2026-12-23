@@ -125,3 +125,24 @@ desktop.ini
 # Keep Directory Structure
 # ==========================================
 !.gitkeep
+
+# ============================================================
+# Exploratory Data Analysis (EDA)
+# ============================================================
+
+# Generated EDA reports and visualizations
+/outputs/eda/
+
+# ============================================================
+# Jupyter Notebook
+# ============================================================
+
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+
+# ============================================================
+# Generated dataset archives
+# ============================================================
+
+/how2sign_metadata*.zip
+/how2sign_eda_reports*.zip
