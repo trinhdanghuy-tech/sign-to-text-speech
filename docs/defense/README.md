@@ -1,6 +1,6 @@
 # Ôn bảo vệ • Dịch ASL sang văn bản và giọng nói tiếng Anh
 
-**Mốc 25/12/2026 · Bước 6.8.** Nhóm đã ghép Encoder và Text Decoder, chạy 32 mẫu I3D và cập nhật AdamW một lần trên 8 mẫu train. Chưa có kết quả đánh giá câu tự sinh. Nhánh âm thanh vẫn ở giai đoạn thiết kế.
+**Mốc 25/12/2026 · Bước 6.11.** Mô hình sinh đúng cả 8 câu trên batch đã học tại lần kiểm tra sau 50 bước AdamW. Chưa có đánh giá khả năng dịch video mới sau huấn luyện. Nhánh âm thanh vẫn ở giai đoạn thiết kế.
 
 ## Nếu chỉ còn 10 phút
 
@@ -17,6 +17,8 @@
 | [07 · Kiểm thử và đánh giá](07-evaluation.md) | 381 test, TF32, BLEU và giới hạn của bằng chứng |
 | [08 · Hỏi đáp tại hội đồng](08-questions.md) | Tập trả lời ngắn, có ví dụ và số liệu |
 | [09 · Loss và bước cập nhật đầu tiên](09-loss-functions.md) | Vì sao có ba giá trị loss trên cùng batch? |
+| [10 · AdamW và thử học thuộc 8 mẫu](10-optimization.md) | Tại sao 132/133 token đúng chỉ cho 7/8 câu đúng? |
+| [11 · Tái hiện thí nghiệm](11-reproduce-overfit.md) | Cách lưu và kiểm tra lại checkpoint cùng các biểu đồ |
 
 ## Bài nói mở đầu khoảng một phút
 

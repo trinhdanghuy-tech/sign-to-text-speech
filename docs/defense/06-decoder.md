@@ -62,4 +62,12 @@ Với 4 chuỗi dài 8 vị trí và memory giả lập kích thước `[4,128,2
 
 [Collator](../../src/sign_to_speech/data/collate.py) · [Causal mask](../../src/sign_to_speech/models/layers/attention_masks.py) · [Text Decoder](../../src/sign_to_speech/models/decoders/text_decoder.py) · [Cấu hình](../../configs/model/text_decoder.yaml)
 
+## Greedy decoding và điều kiện dừng
+
+Khi suy luận, chỉ cấp đặc trưng và độ dài nguồn. Mã hóa video một lần, khởi đầu bằng BOS rồi chọn token có logit lớn nhất ở vị trí cuối, sau khi chặn BOS và PAD. Softmax bảo toàn thứ tự nên có thể dùng argmax trực tiếp. Chiến lược này chọn tốt nhất từng bước, không đảm bảo chuỗi có xác suất chung cao nhất.
+
+Mỗi mẫu dừng độc lập ở EOS. Mẫu kết thúc sớm được đệm PAD trong lúc các mẫu khác tiếp tục. Nếu hết số bước mà chưa gặp EOS, ghi nhận đã chạm giới hạn. Không tự thêm EOS để che giấu tình huống này.
+
+**Thử nghiệm trước huấn luyện.** Trên 8 mẫu validation cục bộ với giới hạn thử 16 token, bản thử trong bộ nhớ trả về 8 chuỗi, chưa chuỗi nào sinh EOS. Kết quả chỉ xác nhận đường suy luận và giới hạn vòng lặp. Khi kiểm tra overfit, cần so câu tự sinh từ BOS với tham chiếu, tách riêng accuracy khi cấp tiền tố đúng.
+
 [Quay lại mục lục ôn bảo vệ](README.md)
