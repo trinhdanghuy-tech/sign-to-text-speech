@@ -1,6 +1,6 @@
 # Ôn bảo vệ • Dịch ASL sang văn bản và giọng nói tiếng Anh
 
-**Mốc 25/12/2026 · Bước 6.7.** Nhóm đã kiểm tra Encoder và Text Embedding trên 32 mẫu I3D, đồng thời kiểm tra Text Decoder trên GPU. Chưa có kết quả dịch sau huấn luyện. Nhánh âm thanh vẫn ở giai đoạn thiết kế.
+**Mốc 25/12/2026 · Bước 6.8.** Nhóm đã ghép Encoder và Text Decoder, chạy 32 mẫu I3D và cập nhật AdamW một lần trên 8 mẫu train. Chưa có kết quả đánh giá câu tự sinh. Nhánh âm thanh vẫn ở giai đoạn thiết kế.
 
 ## Nếu chỉ còn 10 phút
 
@@ -16,6 +16,7 @@
 | [06 · Mask và Text Decoder](06-decoder.md) | Vì sao học song song nhưng sinh từng token? |
 | [07 · Kiểm thử và đánh giá](07-evaluation.md) | 381 test, TF32, BLEU và giới hạn của bằng chứng |
 | [08 · Hỏi đáp tại hội đồng](08-questions.md) | Tập trả lời ngắn, có ví dụ và số liệu |
+| [09 · Loss và bước cập nhật đầu tiên](09-loss-functions.md) | Vì sao có ba giá trị loss trên cùng batch? |
 
 ## Bài nói mở đầu khoảng một phút
 
