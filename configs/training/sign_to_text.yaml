@@ -1,0 +1,197 @@
+# ============================================================
+# Sign-to-Text Transformer Training Configuration
+# How2Sign Dataset
+# ============================================================
+
+experiment:
+  name: how2sign_sign_to_text
+  version: "1.0.0"
+
+  seed: 42
+
+  device: auto
+
+  deterministic: false
+
+
+# ============================================================
+# Dataset Configuration
+# ============================================================
+
+data:
+  dataset_config: configs/data/how2sign.yaml
+
+  tokenizer_config: configs/data/tokenizer.yaml
+
+  train_split: train
+
+  validation_split: val
+
+  batch_size: 32
+
+  validation_batch_size: 32
+
+  num_workers: 2
+
+  pin_memory: true
+
+  persistent_workers: true
+
+  prefetch_factor: 2
+
+  shuffle_train: true
+
+  drop_last: false
+
+
+# ============================================================
+# Model Configuration
+# ============================================================
+
+model:
+  encoder_config: configs/model/encoder.yaml
+
+  decoder_config: configs/model/text_decoder.yaml
+
+  pretrained_checkpoint: null
+
+  freeze_encoder: false
+
+
+# ============================================================
+# Training Configuration
+# ============================================================
+
+training:
+  max_epochs: 30
+
+  gradient_accumulation_steps: 2
+
+  gradient_clip_norm: 1.0
+
+  mixed_precision: true
+
+  precision: auto
+
+
+# ============================================================
+# Optimizer
+# ============================================================
+
+optimizer:
+  name: adamw
+
+  learning_rate: 0.0003
+
+  weight_decay: 0.01
+
+  betas:
+    - 0.9
+    - 0.98
+
+  eps: 0.00000001
+
+
+# ============================================================
+# Learning Rate Scheduler
+# ============================================================
+
+scheduler:
+  name: cosine
+
+  warmup_ratio: 0.1
+
+  min_learning_rate: 0.00001
+
+
+# ============================================================
+# Loss Function
+# ============================================================
+
+loss:
+  name: cross_entropy
+
+  label_smoothing: 0.1
+
+
+# ============================================================
+# Validation
+# ============================================================
+
+validation:
+  every_n_epochs: 1
+
+  compute_generation_metrics: true
+
+  generation_every_n_epochs: 1
+
+  generation_strategy: greedy
+
+  max_new_tokens: 128
+
+  metrics:
+    - bleu_1
+    - bleu_2
+    - bleu_3
+    - bleu_4
+    - rouge_l
+    - exact_match
+    - eos_rate
+
+
+# ============================================================
+# Early Stopping
+# ============================================================
+
+early_stopping:
+  enabled: true
+
+  monitor: val_loss
+
+  mode: min
+
+  patience: 5
+
+  min_delta: 0.0001
+
+
+# ============================================================
+# Checkpoint Management
+# ============================================================
+
+checkpoint:
+  directory: sign_to_text
+
+  save_best: true
+
+  save_last: true
+
+  save_every_n_epochs: 1
+
+  keep_last_n: 2
+
+  monitor: val_loss
+
+  mode: min
+
+  resume_from: null
+
+
+# ============================================================
+# Experiment Logging
+# ============================================================
+
+logging:
+  directory: experiments/sign_to_text
+
+  log_every_n_steps: 50
+
+  save_metrics_csv: true
+
+  save_metrics_json: true
+
+  save_predictions: true
+
+  save_figures: true
+
+  save_config: true
