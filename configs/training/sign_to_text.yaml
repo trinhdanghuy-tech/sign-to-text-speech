@@ -137,6 +137,8 @@ validation:
     - rouge_l
     - exact_match
     - eos_rate
+    - empty_prediction_rate
+    - mean_prediction_length
 
 
 # ============================================================

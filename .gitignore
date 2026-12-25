@@ -147,3 +147,10 @@ desktop.ini
 
 /how2sign_metadata*.zip
 /how2sign_eda_reports*.zip
+
+# ==========================================
+# Training experiment artifacts
+# ==========================================
+
+/outputs/experiments/sign_to_text/
+/outputs/experiments/sign_to_text_smoke/

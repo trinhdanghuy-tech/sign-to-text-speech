@@ -17,7 +17,7 @@ def compute_translation_metrics(
 ) -> dict[str, float]:
     """Đánh giá các câu do mô hình tự sinh.
 
-    Các chỉ số trả về nằm trên thang điểm 0-100.
+    Độ dài trung bình tính theo từ, các chỉ số còn lại trên thang 0–100.
     """
 
     if not predictions:
@@ -76,5 +76,12 @@ def compute_translation_metrics(
 
     # Tỷ lệ sinh được EOS
     metrics["eos_rate"] = 100.0 * sum(eos_flags) / len(eos_flags)
+
+    # Tính cả câu rỗng để phản ánh trường hợp mô hình sinh EOS ngay từ đầu.
+    empty_count = sum(not prediction.strip() for prediction in predictions)
+    metrics["empty_prediction_rate"] = 100.0 * empty_count / len(predictions)
+    metrics["mean_prediction_length"] = sum(
+        len(prediction.split()) for prediction in predictions
+    ) / len(predictions)
 
     return metrics

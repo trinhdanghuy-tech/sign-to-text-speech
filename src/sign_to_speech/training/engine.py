@@ -62,6 +62,7 @@ def train_epoch(
 
     optimizer_steps = 0
     skipped_steps = 0
+    last_used_lr = None
 
     iterator = iter(dataloader)
 
@@ -150,6 +151,7 @@ def train_epoch(
 
         else:
             optimizer_steps += 1
+            last_used_lr = used_lr
 
             if scheduler is not None:
                 scheduler.step()
@@ -179,6 +181,7 @@ def train_epoch(
         "optimizer_steps": optimizer_steps,
         "skipped_steps": skipped_steps,
         "learning_rate": optimizer.param_groups[0]["lr"],
+        "last_used_lr": last_used_lr,
     }
 
 
