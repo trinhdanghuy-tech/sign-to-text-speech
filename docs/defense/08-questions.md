@@ -23,7 +23,10 @@ Che cột bên phải và trả lời mỗi câu trong 20–30 giây. Nêu ý ch
 | Tại sao có cả chia 8 và nhân 16? | Mỗi head có 64 chiều nên chia điểm attention cho căn 64. Embedding có 256 chiều nên nhân căn 256 trước khi cộng mã vị trí. |
 | Vector toàn 0 có phải padding? | Không thể kết luận từ giá trị. Nhóm tạo mask theo độ dài hợp lệ để giữ được cả những bước thật có giá trị 0. |
 | Tại sao cần BOS và EOS? | BOS khởi động sinh câu. EOS cho biết mô hình dự đoán đã kết thúc. PAD chỉ dùng để ghép các câu khác độ dài. |
-| Đã có Htext chưa? | Hiện mới có embedding cộng vị trí. Htext cần được Text Decoder tạo ra sau khi kết hợp tiền tố và ngữ cảnh video. |
+| Đã có Htext chưa? | Decoder đã trả về trạng thái ẩn 256 chiều tại mỗi bước. Nhóm chưa huấn luyện lượt hai sử dụng Htext. |
+| Làm sao biết cross-attention thực sự đọc video? | Giữ nguyên token và đổi memory hợp lệ của một mẫu. Logits mẫu đó phải thay đổi, còn mẫu khác vẫn ổn định. Đổi riêng vùng padding thì logits phải giữ nguyên. |
+| Làm sao xác nhận weight tying? | Hai lớp tham chiếu cùng một tham số, kể cả sau khi nạp lại trọng số. Tắt chia sẻ làm số tham số tăng từ 4.209.408 lên 5.257.984. |
+| Teacher forcing có làm lộ đáp án không? | Nhãn được dịch một bước và causal mask chặn token tương lai. Khi suy luận, mô hình dùng tiền tố tự sinh nên lỗi có thể tích lũy. |
 
 ## Thực nghiệm và giới hạn
 

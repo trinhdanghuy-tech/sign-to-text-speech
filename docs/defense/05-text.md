@@ -29,7 +29,7 @@ Hai câu validation có `*73`, sau bước encode rồi decode thì dấu `*` b�
 
 ## Nếu hội đồng hỏi về chia sẻ trọng số
 
-Cấu hình dự kiến dùng cùng ma trận cho tra cứu và chiếu về từ vựng, tiết kiệm 1.048.576 trọng số so với hai ma trận riêng. Cần kiểm tra hai lớp có thực sự tham chiếu cùng tham số sau khi triển khai.
+Hai lớp đã được kiểm tra cùng tham chiếu một ma trận cho tra cứu và chiếu về từ vựng, tiết kiệm 1.048.576 trọng số. Xem [cách tính tổng tham số Decoder](06-decoder.md).
 
 Trong test embedding riêng, norm gradient hàng PAD bằng 0. Khi nối lớp dự đoán dùng chung trọng số, hàng PAD vẫn có thể nhận gradient từ softmax tại các vị trí hợp lệ. `ignore_index=0` chỉ bỏ các nhãn đệm khỏi loss. Mã embedding hiện che đầu ra PAD về 0. Khi sinh câu, cần ngăn chọn PAD làm nội dung.
 

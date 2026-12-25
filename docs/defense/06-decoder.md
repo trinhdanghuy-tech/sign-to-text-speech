@@ -1,6 +1,6 @@
 # 06 · Teacher forcing, attention mask và Text Decoder
 
-**Mốc hiện tại.** Collator đã dịch nhãn, causal mask đã qua kiểm thử và embedding đã chạy trên dữ liệu thật. Decoder 3 lớp là cấu hình dự kiến. Chưa có logits từ Decoder đã huấn luyện.
+**Bước 6.7.** Decoder 3 lớp đã trả về logits và Htext trên GPU. Trọng số vẫn ở trạng thái khởi tạo. Chưa có kết quả dịch sau huấn luyện.
 
 ## Tự viết ví dụ lên bảng
 
@@ -34,12 +34,32 @@ Trong API `nn.TransformerDecoder`, True nghĩa là che. `S` là độ dài sau h
 
 **Vì sao 128 và 512 cùng xuất hiện?** 128 là giới hạn số bước giải mã đã chọn. 512 trong cấu hình mã vị trí văn bản là sức chứa của bảng vị trí. Nó độc lập với giới hạn 512 bước I3D ở nhánh nguồn.
 
-## Ba phép thử cần làm sau khi có Decoder
+## Tính 4.209.408 tham số Decoder
 
-- Ở chế độ eval, đổi token sau vị trí k rồi so logits đến hết k. Nếu chúng thay đổi quá sai số số học, kiểm tra causal mask.
-- Thay nội dung vùng padding của Henc, giữ nguyên mask. Logits ở các vị trí đích hợp lệ phải ổn định.
+Với D = 256, mỗi khối attention có bốn phép chiếu Q, K, V và đầu ra, tổng cộng 4 × (256² + 256) = 263.168 tham số.
+
+| Thành phần | Phép tính | Tham số |
+| --- | --- | ---: |
+| Self-attention và cross-attention mỗi lớp | 2 × 263.168 | 526.336 |
+| FFN mỗi lớp | 256 × 1.024 + 1.024 + 1.024 × 256 + 256 | 525.568 |
+| Ba LayerNorm mỗi lớp | 3 × 2 × 256 | 1.536 |
+| Ba lớp Decoder | 3 × 1.053.440 | 3.160.320 |
+| LayerNorm cuối | 2 × 256 | 512 |
+| Embedding dùng chung với lớp chiếu, không có bias đầu ra | 4.096 × 256 | 1.048.576 |
+| **Tổng Decoder** | 3.160.320 + 512 + 1.048.576 | **4.209.408** |
+
+Cộng 3.817.216 tham số Encoder được **8.026.624** cho hai khối. Embedding đã nằm trong Decoder nên chỉ tính một lần.
+
+## Đọc kết quả GPU
+
+Với 4 chuỗi dài 8 vị trí và memory giả lập kích thước `[4,128,256]`, Htext có dạng `[4,8,256]` và logits có dạng `[4,8,4096]`. Cross entropy 9,584918 dùng để kiểm tra backward. Norm gradient của memory đạt 0,040625, riêng vùng bị che bằng 0. Kết quả xác nhận đường truyền gradient trong phép thử này.
+
+## Hai phép thử đã đạt và bước kiểm tra tiếp theo
+
+- Đổi token tương lai trong chế độ eval. Sai lệch lớn nhất của logits tiền tố bằng 0.
+- Thay nội dung vùng padding của Henc bằng 1.000, giữ nguyên mask. Sai lệch lớn nhất của logits bằng 0.
 - Thử học thuộc một batch nhỏ, rồi cho mô hình sinh từ BOS mà không cấp câu đúng. Phép thử này giúp tìm lỗi đường truyền, chưa đo khả năng khái quát.
 
-[Collator](../../src/sign_to_speech/data/collate.py) · [Causal mask](../../src/sign_to_speech/models/layers/attention_masks.py) · [Cấu hình dự kiến](../../configs/model/text_decoder.yaml)
+[Collator](../../src/sign_to_speech/data/collate.py) · [Causal mask](../../src/sign_to_speech/models/layers/attention_masks.py) · [Text Decoder](../../src/sign_to_speech/models/decoders/text_decoder.py) · [Cấu hình](../../configs/model/text_decoder.yaml)
 
 [Quay lại mục lục ôn bảo vệ](README.md)

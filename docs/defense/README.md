@@ -1,6 +1,6 @@
 # Ôn bảo vệ • Dịch ASL sang văn bản và giọng nói tiếng Anh
 
-**Mốc 25/12/2026 · Bước 6.6.** Nhóm đã kiểm tra Encoder và Text Embedding trên 32 mẫu I3D. Chưa có kết quả dịch của mô hình đã huấn luyện. Các mục về hai lượt giải mã và đánh giá mô tả kế hoạch.
+**Mốc 25/12/2026 · Bước 6.7.** Nhóm đã kiểm tra Encoder và Text Embedding trên 32 mẫu I3D, đồng thời kiểm tra Text Decoder trên GPU. Chưa có kết quả dịch sau huấn luyện. Nhánh âm thanh vẫn ở giai đoạn thiết kế.
 
 ## Nếu chỉ còn 10 phút
 
