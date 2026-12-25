@@ -1,6 +1,6 @@
 # Ôn bảo vệ • Dịch ASL sang văn bản và giọng nói tiếng Anh
 
-**Mốc 25/12/2026 · Bước 6.11.** Mô hình sinh đúng cả 8 câu trên batch đã học tại lần kiểm tra sau 50 bước AdamW. Chưa có đánh giá khả năng dịch video mới sau huấn luyện. Nhánh âm thanh vẫn ở giai đoạn thiết kế.
+**Mốc 25/12/2026 · Huấn luyện thử.** Mô hình ghi nhớ 8/8 câu sau 50 bước trên một batch cố định. Trong thí nghiệm riêng với 24 mẫu train và 8 mẫu validation, nhóm đã kiểm tra việc tiếp tục huấn luyện từ checkpoint. Sau 6 lần cập nhật, cả 8 câu tự sinh trên validation đều rỗng. Nhánh âm thanh vẫn ở giai đoạn thiết kế.
 
 ## Nếu chỉ còn 10 phút
 
@@ -19,12 +19,14 @@
 | [09 · Loss và bước cập nhật đầu tiên](09-loss-functions.md) | Vì sao có ba giá trị loss trên cùng batch? |
 | [10 · AdamW và thử học thuộc 8 mẫu](10-optimization.md) | Tại sao 132/133 token đúng chỉ cho 7/8 câu đúng? |
 | [11 · Tái hiện thí nghiệm](11-reproduce-overfit.md) | Cách lưu và kiểm tra lại checkpoint cùng các biểu đồ |
+| [12 · Checkpoint và dừng sớm](12-checkpoint-early-stopping.md) | Chọn mô hình và khôi phục trạng thái huấn luyện |
+| [13 · Quy trình huấn luyện](13-training-pipeline.md) | Vì sao loss giảm mà câu tự sinh vẫn rỗng |
 
 ## Bài nói mở đầu khoảng một phút
 
 > Nhóm em hướng tới dịch một đoạn ngôn ngữ ký hiệu Mỹ thành một câu tiếng Anh và tạo lời nói tương ứng. Đầu vào hiện tại là chuỗi đặc trưng I3D đã trích sẵn. Mỗi bước có 1.024 giá trị. Nhóm chiếu xuống 256 chiều, giảm số bước thời gian bằng hai lớp tích chập rồi dùng Transformer để học quan hệ giữa các phần của câu.
 >
-> Kiến trúc đề xuất có hai lượt. Lượt đầu sinh văn bản. Lượt sau dùng biểu diễn video và trạng thái ẩn của nhánh văn bản để dự đoán đơn vị âm thanh. Đến mốc hiện tại, nhóm đã kiểm tra đường dữ liệu, Encoder và embedding văn bản trên 32 mẫu thật. Để báo cáo chất lượng dịch, nhóm còn phải huấn luyện Decoder và đánh giá trên câu tự sinh. Nhánh giọng nói cần thêm nhãn âm thanh phù hợp.
+> Kiến trúc đề xuất có hai lượt. Lượt đầu sinh văn bản. Lượt sau dự kiến dùng biểu diễn video và trạng thái ẩn của nhánh văn bản để dự đoán đơn vị âm thanh. Nhóm đã kiểm tra được lượt đầu từ đặc trưng I3D đến câu tự sinh, kể cả khi huấn luyện bị ngắt giữa hai epoch. Mô hình đã ghi nhớ được một batch nhỏ. Trên tám mẫu validation của lần chạy thử riêng, mô hình vẫn kết thúc câu ngay. Bước tiếp theo là huấn luyện trên tập train đầy đủ và đo chất lượng dịch trên validation. Nhánh giọng nói cần thêm nhãn âm thanh phù hợp.
 
 ## Gợi ý chia cho nhóm bốn người
 
