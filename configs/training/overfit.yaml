@@ -1,0 +1,100 @@
+# ============================================================
+# Small-Batch Overfitting Experiment
+# Sign-to-Text Transformer
+# ============================================================
+
+experiment:
+  name: overfit_sign_to_text
+  seed: 42
+  device: auto
+
+
+# ============================================================
+# Dataset
+# ============================================================
+
+dataset:
+  name: How2Sign
+  version: "1.0.0"
+
+  sample_dir: how2sign/v1
+
+  split: train
+
+  batch_size: 8
+
+  shuffle: true
+
+
+# ============================================================
+# Training
+# ============================================================
+
+training:
+  max_steps: 300
+
+  evaluation_interval: 25
+
+  log_interval: 5
+
+  gradient_clip_norm: 1.0
+
+  disable_dropout: true
+
+  early_stop_on_exact_match: true
+
+
+# ============================================================
+# Optimizer
+# ============================================================
+
+optimizer:
+  name: adamw
+
+  learning_rate: 0.0005
+
+  weight_decay: 0.0
+
+  betas:
+    - 0.9
+    - 0.999
+
+  eps: 0.00000001
+
+
+# ============================================================
+# Loss Function
+# ============================================================
+
+loss:
+  name: cross_entropy
+
+  label_smoothing: 0.0
+
+
+# ============================================================
+# Inference
+# ============================================================
+
+generation:
+  strategy: greedy
+
+  max_new_tokens: 64
+
+
+# ============================================================
+# Experiment Output
+# ============================================================
+
+output:
+  experiment_dir: experiments/overfit_sign_to_text
+
+  checkpoint_dir: overfit_sign_to_text
+
+  save_checkpoint: true
+
+  save_predictions: true
+
+  save_metrics: true
+
+  save_figures: true
