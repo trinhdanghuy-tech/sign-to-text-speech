@@ -2,7 +2,7 @@
 
 [Trang chính](../README.md) · [Thực nghiệm](experiments.md)
 
-**Đơn vị dự đoán là một câu.** Đầu vào là một đoạn ASL liên tục. Đầu ra mục tiêu gồm văn bản tiếng Anh và âm thanh cùng nội dung. Sơ đồ mô tả kiến trúc đề xuất. Các mô-đun hiện mới có khung package.
+**Đơn vị dự đoán là một câu.** Đầu vào là một đoạn ASL liên tục. Đầu ra mục tiêu gồm văn bản tiếng Anh và âm thanh cùng nội dung. Sơ đồ mô tả kiến trúc đề xuất. Tại bước 6.6, nhóm đã kiểm tra Encoder và embedding văn bản trên 32 mẫu I3D. Xem [tài liệu ôn bảo vệ](defense/README.md) để phân biệt kết quả đã đo với kế hoạch giải mã.
 
 ```mermaid
 flowchart TD
