@@ -87,3 +87,22 @@ text:
 # ============================================================
 
 seed: 42
+
+# ============================================================
+# Cấu hình PyTorch DataLoader
+# ============================================================
+
+dataloader:
+  batch_size: 8
+
+  num_workers: 0
+
+  pin_memory: true
+
+  persistent_workers: false
+
+  prefetch_factor: 2
+
+  shuffle_train: true
+
+  drop_last_train: false
