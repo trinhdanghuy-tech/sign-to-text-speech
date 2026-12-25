@@ -4,13 +4,13 @@
 
 ## Bằng chứng đã có tại mốc 25/12/2026
 
-| Kết quả từ log | Kết luận có thể bảo vệ | Giới hạn |
-| --- | --- | --- |
-| 381/381 test đạt, coverage 98% ở mốc Encoder `6b9d4f1` | Các trường hợp đã viết chạy đạt, 12/744 câu lệnh chưa được thực thi | Chưa bao gồm bộ test riêng cho TokenEmbedding |
-| 24 train và 8 validation, 4 batch | Encoder và embedding tương thích về chiều, mask và giá trị hữu hạn | Chưa chạy Text Decoder |
-| 65,73 MB peak allocated trên RTX 3050 | Đỉnh bộ nhớ tensor do PyTorch ghi nhận trong lần chạy tích hợp ở eval, không gradient | Không dự báo đủ VRAM lúc train |
-| Diagnostic loss embedding 2,752243 | MSE với mục tiêu ngẫu nhiên giúp kiểm tra backward | Không dùng để so chất lượng với loss Encoder |
-| Gradient norm embedding 1,029142 và PAD 0 | Có gradient trong bảng embedding, hàng đệm không nhận gradient từ phép tra cứu trong test này | Chưa kiểm tra sau khi chia sẻ trọng số |
+| Kết quả từ log                                         | Kết luận có thể bảo vệ                                                                        | Giới hạn                                      |
+| ------------------------------------------------------ | --------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| 381/381 test đạt, coverage 98% ở mốc Encoder `6b9d4f1` | Các trường hợp đã viết chạy đạt, 12/744 câu lệnh chưa được thực thi                           | Chưa bao gồm bộ test riêng cho TokenEmbedding |
+| 24 train và 8 validation, 4 batch                      | Encoder và embedding tương thích về chiều, mask và giá trị hữu hạn                            | Chưa chạy Text Decoder                        |
+| 65,73 MB peak allocated trên RTX 3050                  | Đỉnh bộ nhớ tensor do PyTorch ghi nhận trong lần chạy tích hợp ở eval, không gradient         | Không dự báo đủ VRAM lúc train                |
+| Diagnostic loss embedding 2,752243                     | MSE với mục tiêu ngẫu nhiên giúp kiểm tra backward                                            | Không dùng để so chất lượng với loss Encoder  |
+| Gradient norm embedding 1,029142 và PAD 0              | Có gradient trong bảng embedding, hàng đệm không nhận gradient từ phép tra cứu trong test này | Chưa kiểm tra sau khi chia sẻ trọng số        |
 
 ## Kể lại một lỗi nhóm đã xử lý
 
@@ -34,5 +34,50 @@
 Chọn checkpoint theo validation. Khi đánh giá cuối, sinh từ BOS, giải mã BPE, so với bản dịch gốc và báo cáo riêng các câu sinh chạm giới hạn 128. Ghi cả ví dụ sai như mất phủ định hoặc sai số lượng. Chưa có điểm BLEU, ROUGE-L hay ASR-BLEU ở mốc này.
 
 [Kiểm thử Encoder](../../tests/test_sign_encoder.py) · [Kiểm thử mask](../../tests/test_attention_masks.py) · [Quy trình thí nghiệm](../experiments.md)
+
+## Phương pháp đánh giá Sign-to-Text
+
+Dự án sử dụng hai hình thức đánh giá:
+
+1. Teacher-forced evaluation:
+   - Cross Entropy Loss.
+   - Token Accuracy.
+
+2. Autoregressive evaluation:
+   - Corpus BLEU-1 đến BLEU-4.
+   - ROUGE-L F1.
+   - Exact Match.
+   - EOS Rate.
+
+BLEU sử dụng SacreBLEU, tokenizer 13a,
+phân biệt chữ hoa và chữ thường.
+
+ROUGE-L sử dụng rouge-score với use_stemmer=False.
+
+Tất cả chỉ số chất lượng dịch được biểu diễn
+trên thang điểm 0-100.
+
+Các câu dự đoán được sinh bằng Greedy Decoding.
+Mô hình không được cung cấp câu tham chiếu
+trong quá trình sinh văn bản.
+
+## Tại sao không chỉ sử dụng Accuracy?
+
+Token Accuracy đo khả năng dự đoán token khi mô hình
+được cung cấp tiền tố đúng.
+
+Trong thực tế, mô hình phải sử dụng các token do
+chính nó sinh ra để dự đoán token tiếp theo.
+
+BLEU và ROUGE-L giúp đánh giá chất lượng câu hoàn chỉnh
+trong điều kiện suy luận tự hồi quy.
+
+## Tại sao Corpus BLEU không được tính trung bình từng batch?
+
+BLEU phụ thuộc vào thống kê n-gram và brevity penalty
+trên toàn bộ corpus.
+
+Tính riêng từng batch rồi lấy trung bình có thể
+cho kết quả khác với Corpus BLEU.
 
 [Quay lại mục lục ôn bảo vệ](README.md)
