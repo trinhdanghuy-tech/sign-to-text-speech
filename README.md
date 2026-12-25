@@ -11,6 +11,7 @@
 | Clone dự án, cài CPU hoặc CUDA và kiểm tra môi trường | [Cài đặt trên Windows](docs/setup.md) |
 | Tạo nhánh, đặt tên commit, gửi và duyệt PR | [Quy ước đóng góp](CONTRIBUTING.md) |
 | Hiểu hai lượt giải mã và kiểm tra dữ liệu đầu vào | [Kiến trúc và dữ liệu](docs/architecture.md) |
+| Ôn lý thuyết, tính kích thước tensor và luyện trả lời hội đồng | [Ôn bảo vệ đồ án](docs/defense/README.md) |
 | Chạy thí nghiệm trên Kaggle và bàn giao kết quả | [Quy trình thực nghiệm](docs/experiments.md) |
 | Ghi lại một lần chạy | [Mẫu nhật ký thực nghiệm](docs/experiment-template.md) |
 

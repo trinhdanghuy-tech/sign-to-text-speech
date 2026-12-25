@@ -54,6 +54,7 @@ credentials.json
 
 # ==========================================
 # Experiment Outputs
+/outputs/experiments/overfit_sign_to_text/
 # ==========================================
 /outputs/logs/*
 /outputs/metrics/*

@@ -1,0 +1,74 @@
+# ============================================================
+# Cấu hình Visual Encoder
+# Two-Pass Multi-Task Transformer
+# ============================================================
+
+encoder:
+  name: sign_transformer_encoder
+
+  # Kích thước đặc trưng I3D
+  input_dim: 1024
+
+  # Số chiều biểu diễn bên trong Transformer
+  d_model: 256
+
+  # Xác suất dropout
+  dropout: 0.1
+
+
+# ============================================================
+# Feature Projection
+# ============================================================
+
+feature_projection:
+  bias: true
+  layer_norm: true
+  dropout: 0.1
+
+
+# ============================================================
+# Temporal Convolutional Subsampling
+# ============================================================
+
+temporal_subsampling:
+  num_layers: 2
+
+  kernel_size: 3
+  stride: 2
+  padding: 1
+
+  activation: gelu
+
+  dropout: 0.1
+
+
+# ============================================================
+# Positional Encoding
+# ============================================================
+
+positional_encoding:
+  type: sinusoidal
+
+  max_length: 512
+
+  dropout: 0.1
+
+
+# ============================================================
+# Transformer Encoder
+# ============================================================
+
+transformer:
+  num_layers: 4
+
+  nhead: 4
+
+  dim_feedforward: 1024
+
+  activation: gelu
+
+  dropout: 0.1
+
+  norm_first: true
+
+  batch_first: true
