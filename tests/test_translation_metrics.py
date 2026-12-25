@@ -26,8 +26,10 @@ def test_perfect_translation():
         [True, True],
     )
 
-    for value in metrics.values():
-        assert value == pytest.approx(100.0)
+    for key in ("bleu_1", "bleu_2", "bleu_3", "bleu_4", "rouge_l", "exact_match", "eos_rate"):
+        assert metrics[key] == pytest.approx(100.0)
+    assert metrics["empty_prediction_rate"] == 0.0
+    assert metrics["mean_prediction_length"] == 6.0
 
 
 def test_empty_predictions():
@@ -38,7 +40,15 @@ def test_empty_predictions():
         [False],
     )
 
-    assert all(value == 0.0 for value in metrics.values())
+    assert metrics["empty_prediction_rate"] == 100.0
+    assert all(value == 0.0 for key, value in metrics.items() if key != "empty_prediction_rate")
+
+
+def test_empty_prediction_can_end_with_eos():
+    metrics = compute_translation_metrics(["  ", "I  agree."], ["Hello.", "I agree."], [True, True])
+    assert metrics["eos_rate"] == 100.0
+    assert metrics["empty_prediction_rate"] == 50.0
+    assert metrics["mean_prediction_length"] == 1.0
 
 
 def test_partial_translation():
