@@ -1,0 +1,108 @@
+# ============================================================
+# Cấu hình bộ dữ liệu How2Sign
+# ============================================================
+
+dataset:
+  name: How2Sign
+  version: "1.0.0"
+
+  source_language: asl
+  target_language: en
+
+  # Thư mục tương đối so với PROCESSED_DATA_DIR
+  manifest_dir: how2sign/v1
+
+  # Danh sách tệp metadata
+  manifests:
+    train: train.jsonl
+    val: val.jsonl
+    test: test.jsonl
+
+  # Số lượng mẫu sau khi làm sạch
+  expected_samples:
+    train: 30342
+    val: 1713
+    test: 2322
+
+
+# ============================================================
+# Đặc trưng thị giác
+# ============================================================
+
+features:
+  primary: i3d
+
+  i3d:
+    input_dim: 1024
+    dtype: float32
+
+  mediapipe:
+    enabled: false
+    num_landmarks: 33
+    coordinates: 3
+    input_dim: 99
+    dtype: float64
+
+
+# ============================================================
+# Tiền xử lý chuỗi đặc trưng
+# ============================================================
+
+preprocessing:
+  max_source_length: 512
+  min_source_length: 1
+
+  # Lấy mẫu đều trên toàn bộ chuỗi nếu vượt giới hạn
+  temporal_sampling: uniform
+
+  # Padding theo chuỗi dài nhất trong từng batch
+  padding_strategy: dynamic
+  padding_value: 0.0
+
+  # Kiểm tra tính hợp lệ của tensor
+  validate_features: true
+  check_finite: true
+
+
+# ============================================================
+# Cấu hình văn bản
+# ============================================================
+
+text:
+  field: translation
+
+  preserve_case: true
+  preserve_punctuation: true
+  preserve_numbers: true
+
+  unicode_normalization: NFC
+  normalize_whitespace: true
+
+  # Giá trị dự kiến, kiểm tra lại sau khi mã hóa
+  max_target_length: 128
+
+
+# ============================================================
+# Khả năng tái lập thực nghiệm
+# ============================================================
+
+seed: 42
+
+# ============================================================
+# Cấu hình PyTorch DataLoader
+# ============================================================
+
+dataloader:
+  batch_size: 8
+
+  num_workers: 0
+
+  pin_memory: true
+
+  persistent_workers: false
+
+  prefetch_factor: 2
+
+  shuffle_train: true
+
+  drop_last_train: false
