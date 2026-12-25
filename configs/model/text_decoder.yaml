@@ -1,0 +1,79 @@
+# ============================================================
+# Text Transformer Decoder
+# Two-Pass Multi-Task Transformer
+# ============================================================
+
+decoder:
+  name: text_transformer_decoder
+
+  # Kích thước biểu diễn bên trong Transformer
+  d_model: 256
+
+  # Kích thước từ vựng SentencePiece BPE
+  vocab_size: 4096
+
+  # Giới hạn số bước giải mã khi sinh câu
+  max_target_length: 128
+
+
+# ============================================================
+# Special Tokens
+# ============================================================
+
+special_tokens:
+  pad_id: 0
+  unk_id: 1
+  bos_id: 2
+  eos_id: 3
+
+
+# ============================================================
+# Token Embedding
+# ============================================================
+
+embedding:
+  scale_embedding: true
+
+  # Chia sẻ trọng số giữa embedding và vocabulary projection
+  tie_weights: true
+
+
+# ============================================================
+# Positional Encoding
+# ============================================================
+
+positional_encoding:
+  type: sinusoidal
+
+  # Cho phép xử lý chuỗi tham chiếu dài hơn khi đánh giá
+  max_length: 512
+
+  dropout: 0.1
+
+
+# ============================================================
+# Transformer Decoder
+# ============================================================
+
+transformer:
+  num_layers: 3
+
+  nhead: 4
+
+  dim_feedforward: 1024
+
+  activation: gelu
+
+  dropout: 0.1
+
+  norm_first: true
+
+  batch_first: true
+
+
+# ============================================================
+# Vocabulary Projection
+# ============================================================
+
+output_projection:
+  bias: false
