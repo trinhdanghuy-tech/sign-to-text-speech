@@ -14,7 +14,7 @@ class TemporalSubsampling(nn.Module):
         d_model: int = 256,
         num_layers: int = 2,
         kernel_size: int = 3,
-        stride: int = 2,
+        stride: int | list[int] = 2,
         padding: int = 1,
         dropout: float = 0.1,
         activation: str = "gelu",
@@ -31,7 +31,10 @@ class TemporalSubsampling(nn.Module):
         if kernel_size <= 0:
             raise ValueError("Kernel size phải lớn hơn 0.")
 
-        if stride <= 0:
+        strides = [stride] * num_layers if type(stride) is int else stride
+        if not isinstance(strides, list) or len(strides) != num_layers:
+            raise ValueError("Expected one stride per convolution.")
+        if any(type(v) is not int or v <= 0 for v in strides):
             raise ValueError("Stride phải lớn hơn 0.")
 
         if padding < 0:
@@ -56,10 +59,10 @@ class TemporalSubsampling(nn.Module):
                     in_channels=d_model,
                     out_channels=d_model,
                     kernel_size=kernel_size,
-                    stride=stride,
+                    stride=layer_stride,
                     padding=padding,
                 )
-                for _ in range(num_layers)
+                for layer_stride in strides
             ]
         )
 
@@ -73,13 +76,14 @@ class TemporalSubsampling(nn.Module):
     def compute_output_lengths(
         self,
         lengths: torch.Tensor,
+        stride: int | None = None,
     ) -> torch.Tensor:
         """Tính độ dài đầu ra sau một lớp Conv1D."""
 
         return (
             torch.div(
                 lengths + 2 * self.padding - self.kernel_size,
-                self.stride,
+                self.convolutions[0].stride[0] if stride is None else stride,
                 rounding_mode="floor",
             )
             + 1
@@ -133,7 +137,7 @@ class TemporalSubsampling(nn.Module):
             self.norms,
             strict=True,
         ):
-            new_lengths = self.compute_output_lengths(lengths)
+            new_lengths = self.compute_output_lengths(lengths, convolution.stride[0])
 
             if torch.any(new_lengths <= 0):
                 raise ValueError("Chuỗi quá ngắn với cấu hình Conv1D hiện tại.")
