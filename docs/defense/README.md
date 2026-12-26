@@ -6,28 +6,29 @@
 
 Đọc bài nói bên dưới, tự vẽ lại luồng của một mẫu trong [bài 03](03-visual-frontend.md), rồi che cột trả lời ở [bài 08](08-questions.md) để tự kiểm tra.
 
-| Bài                                                            | Sau khi đọc, bạn cần giải thích được                            |
-| -------------------------------------------------------------- | --------------------------------------------------------------- |
-| [01 · Bài toán và hai lượt giải mã](01-two-pass.md)            | Vì sao dịch cả câu? Lượt hai nhận gì?                           |
-| [02 · How2Sign và chia tập](02-how2sign.md)                    | Vì sao có cả 30.342 và 30.320 mẫu train?                        |
-| [03 · I3D, Conv1D và vị trí](03-visual-frontend.md)            | Một video dài 337 bước còn bao nhiêu bước?                      |
-| [04 · Transformer Encoder](04-encoder.md)                      | Q, K, V làm gì? 3.817.216 tham số từ đâu?                       |
-| [05 · BPE và Token Embedding](05-text.md)                      | Vì sao còn UNK, tại sao nhân 16?                                |
-| [06 · Mask và Text Decoder](06-decoder.md)                     | Vì sao học song song nhưng sinh từng token?                     |
-| [07 · Kiểm thử và đánh giá](07-evaluation.md)                  | 381 test, TF32, BLEU và giới hạn của bằng chứng                 |
-| [08 · Hỏi đáp tại hội đồng](08-questions.md)                   | Tập trả lời ngắn, có ví dụ và số liệu                           |
-| [09 · Loss và bước cập nhật đầu tiên](09-loss-functions.md)    | Vì sao có ba giá trị loss trên cùng batch?                      |
-| [10 · AdamW và thử học thuộc 8 mẫu](10-optimization.md)        | Tại sao 132/133 token đúng chỉ cho 7/8 câu đúng?                |
-| [11 · Tái hiện thí nghiệm](11-reproduce-overfit.md)            | Cách lưu và kiểm tra lại checkpoint cùng các biểu đồ            |
-| [12 · Checkpoint và dừng sớm](12-checkpoint-early-stopping.md) | Chọn mô hình và khôi phục trạng thái huấn luyện                 |
-| [13 · Quy trình huấn luyện](13-training-pipeline.md)           | Vì sao loss giảm mà câu tự sinh vẫn rỗng                        |
-| [14 · Tối ưu tốc độ](14-training-performance-optimization.md)  | Cách đo tốc độ, chi phí tạo cache và giới hạn của kết quả       |
-| [15 · Kết quả huấn luyện](15-how2sign-validation.md)           | Chọn checkpoint, giải thích dừng sớm và phân tích lỗi dịch      |
-| [16 · Beam Search](16-beam-search.md)                          | So sánh chất lượng dịch, lỗi lặp và tốc độ trên 1.713 mẫu       |
-| [17 · Tối ưu giải mã](17-decoding-optimization.md)             | Length Penalty, No Repeat Trigram và so sánh 7 cấu hình giải mã |
-| [18 · Visual Feature Ablation](18-visual-feature-ablation.md)  | Phân tích vai trò của đặc trưng thị giác và thứ tự chuyển động  |
-| [19 · Phân tích lỗi dịch](19-translation-error-analysis.md)    | Phân tích độ dài, lỗi ngữ nghĩa và hướng cải tiến               |
-| [20 · Tổng kết Baseline V1](20-baseline-v1-results.md)         | Kiến trúc, huấn luyện, kết quả thực nghiệm và hạn chế           |
+| Bài                                                              | Sau khi đọc, bạn cần giải thích được                                           |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| [01 · Bài toán và hai lượt giải mã](01-two-pass.md)              | Vì sao dịch cả câu? Lượt hai nhận gì?                                          |
+| [02 · How2Sign và chia tập](02-how2sign.md)                      | Vì sao có cả 30.342 và 30.320 mẫu train?                                       |
+| [03 · I3D, Conv1D và vị trí](03-visual-frontend.md)              | Một video dài 337 bước còn bao nhiêu bước?                                     |
+| [04 · Transformer Encoder](04-encoder.md)                        | Q, K, V làm gì? 3.817.216 tham số từ đâu?                                      |
+| [05 · BPE và Token Embedding](05-text.md)                        | Vì sao còn UNK, tại sao nhân 16?                                               |
+| [06 · Mask và Text Decoder](06-decoder.md)                       | Vì sao học song song nhưng sinh từng token?                                    |
+| [07 · Kiểm thử và đánh giá](07-evaluation.md)                    | 381 test, TF32, BLEU và giới hạn của bằng chứng                                |
+| [08 · Hỏi đáp tại hội đồng](08-questions.md)                     | Tập trả lời ngắn, có ví dụ và số liệu                                          |
+| [09 · Loss và bước cập nhật đầu tiên](09-loss-functions.md)      | Vì sao có ba giá trị loss trên cùng batch?                                     |
+| [10 · AdamW và thử học thuộc 8 mẫu](10-optimization.md)          | Tại sao 132/133 token đúng chỉ cho 7/8 câu đúng?                               |
+| [11 · Tái hiện thí nghiệm](11-reproduce-overfit.md)              | Cách lưu và kiểm tra lại checkpoint cùng các biểu đồ                           |
+| [12 · Checkpoint và dừng sớm](12-checkpoint-early-stopping.md)   | Chọn mô hình và khôi phục trạng thái huấn luyện                                |
+| [13 · Quy trình huấn luyện](13-training-pipeline.md)             | Vì sao loss giảm mà câu tự sinh vẫn rỗng                                       |
+| [14 · Tối ưu tốc độ](14-training-performance-optimization.md)    | Cách đo tốc độ, chi phí tạo cache và giới hạn của kết quả                      |
+| [15 · Kết quả huấn luyện](15-how2sign-validation.md)             | Chọn checkpoint, giải thích dừng sớm và phân tích lỗi dịch                     |
+| [16 · Beam Search](16-beam-search.md)                            | So sánh chất lượng dịch, lỗi lặp và tốc độ trên 1.713 mẫu                      |
+| [17 · Tối ưu giải mã](17-decoding-optimization.md)               | Length Penalty, No Repeat Trigram và so sánh 7 cấu hình giải mã                |
+| [18 · Visual Feature Ablation](18-visual-feature-ablation.md)    | Phân tích vai trò của đặc trưng thị giác và thứ tự chuyển động                 |
+| [19 · Phân tích lỗi dịch](19-translation-error-analysis.md)      | Phân tích độ dài, lỗi ngữ nghĩa và hướng cải tiến                              |
+| [20 · Tổng kết Baseline V1](20-baseline-v1-results.md)           | Kiến trúc, huấn luyện, kết quả thực nghiệm và hạn chế                          |
+| [21 · Temporal Subsampling V2-A](21-temporal-subsampling-v2a.md) | Phân tích stride, độ phân giải thời gian, chi phí attention và Smoke Test V2-A |
 
 ## Bài nói mở đầu khoảng một phút
 
