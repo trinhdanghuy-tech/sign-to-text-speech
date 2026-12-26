@@ -29,6 +29,9 @@
 | [19 · Phân tích lỗi dịch](19-translation-error-analysis.md)      | Phân tích độ dài, lỗi ngữ nghĩa và hướng cải tiến                              |
 | [20 · Tổng kết Baseline V1](20-baseline-v1-results.md)           | Kiến trúc, huấn luyện, kết quả thực nghiệm và hạn chế                          |
 | [21 · Temporal Subsampling V2-A](21-temporal-subsampling-v2a.md) | Phân tích stride, độ phân giải thời gian, chi phí attention và Smoke Test V2-A |
+| [22 · Kiến trúc V2-A](22-v2a-architecture-comparison.md) | So sánh độ phân giải thời gian, số tham số và chi phí Attention |
+| [23 · Lossless RAM Cache](23-lossless-ram-cache.md) | Tối ưu bộ nhớ RAM, FP16 và kiểm chứng tính toàn vẹn dữ liệu |
+| [24 · So sánh V1 và V2-A](24-v1-v2a-training-comparison.md) | So sánh quá trình huấn luyện, chất lượng dịch và chi phí tính toán |
 
 ## Bài nói mở đầu khoảng một phút
 
